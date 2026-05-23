@@ -1,0 +1,25 @@
+# API keys — never commit this
+.env
+
+# FAISS index — regenerate with ingest.py
+embeddings/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.Python
+*.egg-info/
+dist/
+build/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
