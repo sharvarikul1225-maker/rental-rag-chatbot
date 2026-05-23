@@ -1,12 +1,10 @@
-# ⚖️ RentSaathi — Indian Tenant Rights Chatbot
+# RentSaathi — Indian Tenant Rights Chatbot
 
 A RAG (Retrieval-Augmented Generation) chatbot that answers questions about tenant and rental rights in India, grounded in actual legal documents.
 
-**Powered by:** Model Tenancy Act 2021 + Maharashtra Rent Control Act 1999 + Claude API
+**Powered by:** Model Tenancy Act 2021 + Maharashtra Rent Control Act 1999 + Gemini API
 
----
-
-## 🚀 Quick Start
+## Quick Start
 
 ### 1. Clone and install
 ```bash
@@ -18,7 +16,7 @@ pip install -r requirements.txt
 ### 2. Add your API key
 ```bash
 cp .env.example .env
-# Edit .env and add your Anthropic API key
+# Edit .env and add your Gemini API key
 ```
 
 ### 3. Add legal PDFs
@@ -36,51 +34,45 @@ python src/ingest.py
 streamlit run app.py
 ```
 
----
-
-## 🏗️ Architecture
+## Architecture
 
 ```
 User Question
-     ↓
+     |
 Embed query (sentence-transformers)
-     ↓
-Search FAISS index → Top 5 relevant chunks
-     ↓
+     |
+Search FAISS index -> Top 5 relevant chunks
+     |
 Build prompt: chunks + question
-     ↓
-Claude API → Grounded answer with citations
-     ↓
+     |
+Gemini API -> Grounded answer with citations
+     |
 Display answer + source documents
 ```
 
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```
 rental-rag-chatbot/
 ├── data/
-│   ├── raw/              ← PDFs go here
-│   └── processed/        ← chunked text (auto-generated)
+│   ├── raw/              <- PDFs go here
+│   └── processed/        <- chunked text (auto-generated)
 ├── embeddings/
-│   └── faiss_index/      ← FAISS index (auto-generated)
+│   └── faiss_index/      <- FAISS index (auto-generated)
 ├── src/
-│   ├── ingest.py         ← PDF → chunks → FAISS
-│   ├── retriever.py      ← query → top-k chunks
-│   └── chain.py          ← chunks + query → Claude answer
+│   ├── ingest.py         <- PDF -> chunks -> FAISS
+│   ├── retriever.py      <- query -> top-k chunks
+│   └── chain.py          <- chunks + query -> Gemini answer
 ├── eval/
 │   ├── test_questions.txt
 │   └── eval_results.csv
-├── app.py                ← Streamlit UI
-├── config.py             ← all settings
+├── app.py                <- Streamlit UI
+├── config.py             <- all settings
 ├── requirements.txt
 └── .env.example
 ```
 
----
-
-## ⚙️ Configuration
+## Configuration
 
 Edit `config.py` to tune the pipeline:
 
@@ -91,18 +83,14 @@ Edit `config.py` to tune the pipeline:
 | `TOP_K` | 5 | chunks retrieved per query |
 | `EMBEDDING_MODEL` | all-MiniLM-L6-v2 | local embedding model |
 
----
-
-## 📊 Evaluation
+## Evaluation
 
 Run your 8 test questions and log results in `eval/eval_results.csv`:
 
 | Question | Chunk Size | Top-K | Answer Quality (1-5) | Correct Source? |
 |---|---|---|---|---|
-| How much notice for eviction? | 500 | 5 | 4 | ✅ |
+| How much notice for eviction? | 500 | 5 | 4 | Yes |
 
----
-
-## ⚠️ Disclaimer
+## Disclaimer
 
 RentSaathi provides general legal information only, not legal advice. Always consult a qualified lawyer for your specific situation.
